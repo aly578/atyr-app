@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ATYR · Suivi de campagnes</title>
+<title>ATYR</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#453272">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,28 +13,64 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/atyr-180.png">
 <link rel="icon" href="/icons/atyr-192.png">
-<link rel="stylesheet" href="/shell.css">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#453272;--y:#E4A65F;--n:#0B0910;--b:#f6f1ea}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--b);color:var(--n);font-family:Urbanist,-apple-system,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+header{background:var(--p);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 22px 26px;border-radius:0 0 28px 28px}
+header img{width:54px;height:54px;border-radius:14px;display:block;margin-bottom:14px}
+header h1{font-size:28px;margin:0;font-weight:800;letter-spacing:-.01em}
+header p{margin:4px 0 0;opacity:.8;font-weight:500}
+main{padding:18px 16px calc(28px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#6b6475;margin:22px 6px 10px}
+a.r{display:flex;align-items:center;gap:14px;padding:16px 16px;background:#fff;border-radius:18px;margin-bottom:10px;text-decoration:none;color:inherit;border:1px solid #ebe3d8}
+a.r:active{transform:scale(.98)}
+a.r i{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:20px;background:#efe8f7}
+a.r.k i{background:var(--p);color:#fff}
+a.r b{display:block;font-size:17px;font-weight:700}
+a.r span{display:block;font-size:14px;color:#6b6475;margin-top:2px}
+a.r:after{content:"›";margin-left:auto;font-size:26px;color:#b8afc4}
+.inst{margin:18px 6px 0;font-size:14px;color:#6b6475;line-height:1.5}
+</style>
 </head>
 <body>
-<div id="sp"><img src="/icons/atyr-512.png" alt="ATYR"></div>
-<p id="fb"><a id="fbl" target="_top">Ouvrir l’outil ATYR</a></p>
+<header>
+  <img src="/icons/atyr-192.png" alt="ATYR">
+  <h1>Bonjour 👋🏿</h1>
+  <p>Où veux tu aller ?</p>
+</header>
+<main id="m"></main>
 <script>
-  // Outil interne ATYR (comptes atyr.fr) : même page que outil.atyr.fr
   var OUTIL = 'https://script.google.com/a/macros/atyr.fr/s/AKfycbz7-4qIESJF-PS2EMtN-fX4PCbCWLcWdv7jehCXmYyxGOedaXq4yu8jM4CSTkdcbL0/exec';
-  var q = location.search.replace(/^\?/, ''), url = OUTIL + (q ? '?' + q : '');
-  // l'outil demande la connexion Google atyr.fr : on l'ouvre en pleine page (dans un cadre, Safari et Chrome bloquent la connexion)
-  document.getElementById('fbl').href = url;
-  var go = function () { location.replace(url); };
+  var ESPACE = 'https://script.google.com/macros/s/AKfycbw7zELLQZlcbVUc7utmxWwKVnChDFGdYAUkSPl57e6S5bPCDllbrR94UGDf67z4Aw7aJw/exec';
+  var PORTAIL = 'https://script.google.com/macros/s/AKfycbyfSGlsf1x85ytpmTNon-Xn-e6XKg_6R7r9avePP2YMXJd6WBI8x3DyIGpl-KV2gjTEsQ/exec';
+  var o = function (go) { return OUTIL + '?app=1' + (go ? '&go=' + go : ''); };
+  var G = [
+    ['Au quotidien', [
+      ['📊', 'Campagnes', 'Suivi, vidéos à valider, stats', o(''), 1],
+      ['⭐', 'Talents', 'Roster, cachets et espaces dédiés', o('talents'), 1],
+      ['🔎', 'Recherche de profil', 'Trouver un créateur', o('profil')],
+      ['🎵', 'Briefs musique', 'Briefs ouverts aux créateurs', ESPACE + '?p=briefs']
+    ]],
+    ['Pilotage', [
+      ['💼', 'Clients', 'Business par client', o('clients')],
+      ['✂️', 'Clipping Club', 'Campagnes clipping et vues', o('clipping')],
+      ['✅', 'Deals marques à vérifier', 'Posts repérés chez nos talents', o('deals')],
+      ['🎁', 'Gifting et events', 'Envois et invitations', o('gifting')],
+      ['🌐', 'Portail clients', 'Ce que voient labels et marques', PORTAIL]
+    ]]
+  ];
+  var h = '';
+  G.forEach(function (g) {
+    h += '<h2>' + g[0] + '</h2>';
+    g[1].forEach(function (x) { h += '<a class="r' + (x[4] ? ' k' : '') + '" href="' + x[3] + '"><i>' + x[0] + '</i><div><b>' + x[1] + '</b><span>' + x[2] + '</span></div></a>'; });
+  });
   var appli = window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  if (!appli) h += '<p class="inst">' + (/iphone|ipad|ipod/i.test(navigator.userAgent) ? 'Astuce : bouton Partager, puis « Sur l’écran d’accueil » pour l’avoir en appli.' : 'Astuce : menu du navigateur, puis « Installer l’application » pour l’avoir en appli.') + '</p>';
+  document.getElementById('m').innerHTML = h;
+  var hr = new Date().getHours(); document.querySelector('header h1').textContent = (hr >= 18 || hr < 5 ? 'Bonsoir ' : 'Bonjour ') + '👋🏿';
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
-  if (appli) setTimeout(go, 400);
-  else {   // ouvert dans le navigateur : page d'accueil avec le bouton et comment installer l'appli
-    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    document.getElementById('sp').innerHTML = '<div style="text-align:center;color:#fff;font:500 16px/1.5 -apple-system,system-ui,sans-serif;padding:24px;max-width:360px">'
-      + '<img src="/icons/atyr-512.png" alt="ATYR" style="width:110px;height:110px;border-radius:26px"><h1 style="font-size:24px;margin:18px 0 6px">ATYR · Suivi de campagnes</h1>'
-      + '<p style="opacity:.85;margin:0 0 22px">' + (ios ? 'Pour l’installer : bouton Partager, puis « Sur l’écran d’accueil ».' : 'Pour l’installer : menu du navigateur, puis « Installer l’application ».') + '</p>'
-      + '<a href="' + url + '" style="display:inline-block;background:#E4A65F;color:#0B0910;font-weight:700;padding:14px 22px;border-radius:14px;text-decoration:none">Ouvrir l’outil</a></div>';
-  }
 </script>
 </body>
 </html>
