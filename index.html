@@ -6,6 +6,7 @@
 <title>ATYR</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f6f1ea">
+<meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ATYR">
@@ -51,6 +52,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 .list .row{padding:17px 0}
 .list .row span.i{color:var(--p)}
 
+#fr{position:fixed;inset:0;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--b)}#fr iframe{border:0;width:100%;height:100%;display:block}#sp2{position:absolute;inset:0;display:grid;place-items:center;background:var(--b);transition:opacity .3s}#sp2 img{width:90px;opacity:.9}#sp2.off{opacity:0;pointer-events:none}
 nav.tab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--l);border-radius:26px;display:flex;gap:4px;padding:6px;box-shadow:0 8px 30px rgba(11,9,16,.08)}
 nav.tab a,nav.tab button{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 11px Urbanist,system-ui;color:var(--m);padding:8px 14px;border-radius:20px;border:0;background:none}
 nav.tab .on{background:var(--b);color:var(--n)}
@@ -78,10 +80,12 @@ nav.tab .on{background:var(--b);color:var(--n)}
   <div class="list" id="l2"></div>
 </section>
 
+<section id="fr" class="hide"><div id="sp2"><img src="/icons/atyr-logo.png" alt="ATYR"></div><iframe title="ATYR" allow="clipboard-write; fullscreen" onload="document.getElementById('sp2').classList.add('off')"></iframe></section>
+
 <nav class="tab hide" id="tab">
-  <a class="on" href="/"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Accueil</a>
-  <a data-go=""><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Campagnes</a>
-  <a data-go="talents"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c.8-3 3-4.5 6-4.5s5.2 1.5 6 4.5M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.6.6 2.6 2 3 4.5"/></svg>Talents</a>
+  <a class="on" href="#" onclick="location.hash='';return false" data-h="/"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+  <a href="#campagnes"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Campagnes</a>
+  <a href="#talents"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c.8-3 3-4.5 6-4.5s5.2 1.5 6 4.5M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.6.6 2.6 2 3 4.5"/></svg>Talents</a>
   <button data-open="plus"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>Plus</button>
 </nav>
 
@@ -92,16 +96,18 @@ nav.tab .on{background:var(--b);color:var(--n)}
 </div></div>
 
 <div class="sheet" id="plus"><div><div class="grab"></div><h3>Plus</h3><div id="lp"></div>
-  <button class="row" data-role=""><span>Changer d’espace</span><span class="ch">›</span></button>
+  <button class="row" data-role="out"><span>Se déconnecter</span><span class="ch">›</span></button>
 </div></div>
 
 <script>
-  var OUTIL = 'https://script.google.com/a/macros/atyr.fr/s/AKfycbz7-4qIESJF-PS2EMtN-fX4PCbCWLcWdv7jehCXmYyxGOedaXq4yu8jM4CSTkdcbL0/exec';
+  var store = { get: function (k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: function (k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
+  var OUTIL = 'https://script.google.com/macros/s/AKfycbz4UBcpd7eU3ldXUESgrTGaUEDlyih6bGDAH5xLA7I6jqPsfd3mEro2e3gZecZXUio/exec';
   var ESPACE = 'https://script.google.com/macros/s/AKfycbw7zELLQZlcbVUc7utmxWwKVnChDFGdYAUkSPl57e6S5bPCDllbrR94UGDf67z4Aw7aJw/exec';
   var PORTAIL = 'https://script.google.com/macros/s/AKfycbyfSGlsf1x85ytpmTNon-Xn-e6XKg_6R7r9avePP2YMXJd6WBI8x3DyIGpl-KV2gjTEsQ/exec';
-  var o = function (go) { return OUTIL + '?app=1' + (go ? '&go=' + go : ''); };
+  var o = function (go) { return '#' + (go || 'campagnes'); };
+  var src = function (go) { var j = store.get('atyrJeton'); return OUTIL + '?embed=1' + (go && go !== 'campagnes' ? '&go=' + go : '') + (j ? '&jeton=' + encodeURIComponent(j) : ''); };
   var $ = function (s) { return document.querySelector(s); };
-  var store = { get: function (k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: function (k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
+  var store0 = { get: function (k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: function (k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
   var I = {
     camp: '<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>', tal: '<circle cx="9" cy="8" r="3"/><path d="M3 19c.8-3 3-4.5 6-4.5s5.2 1.5 6 4.5"/>',
     srch: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>', note: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
@@ -114,25 +120,28 @@ nav.tab .on{background:var(--b);color:var(--n)}
   var L2 = [['cli', 'Clients', 'Business par client', o('clients')], ['clip', 'Clipping Club', 'Campagnes et vues', o('clipping')], ['ok', 'Deals marques', 'Posts à vérifier', o('deals')], ['gift', 'Gifting et events', 'Envois et invitations', o('gifting')]];
   var LP = [['note', 'Briefs musique', 'Briefs ouverts aux créateurs', ESPACE + '?p=briefs'], ['web', 'Portail clients', 'Ce que voient labels et marques', '/c/']];
   $('#l1').innerHTML = L1.map(row).join(''); $('#l2').innerHTML = L2.map(row).join(''); $('#lp').innerHTML = LP.map(row).join('');
-  document.querySelectorAll('[data-go]').forEach(function (a) { a.href = o(a.dataset.go); });
 
-  var role = store.get('atyrRole');
-  var go = function (r) {
-    store.set('atyrRole', r);
-    if (r === 'talent') return location.replace('/t/');
-    if (r === 'client') return location.replace('/c/');
-    if (r === 'team') { $('#land').classList.add('hide'); $('#hub').classList.remove('hide'); $('#tab').classList.remove('hide'); return; }
-    $('#hub').classList.add('hide'); $('#tab').classList.add('hide'); $('#land').classList.remove('hide');
+  var cur = '';
+  var show = function () {
+    var h = (location.hash || '').slice(1);
+    document.querySelectorAll('nav.tab a').forEach(function (x) { x.classList.toggle('on', (x.getAttribute('href') || '') === '#' + h); });
+    if (!h) { $('#fr').classList.add('hide'); $('#hub').classList.remove('hide'); return; }
+    $('#hub').classList.add('hide'); $('#fr').classList.remove('hide');
+    if (cur !== h) { cur = h; $('#sp2').classList.remove('off'); $('#fr iframe').src = src(h); }
   };
+  window.addEventListener('hashchange', show);
+  window.addEventListener('message', function (e) { if (e.data && e.data.atyrJeton) store.set('atyrJeton', e.data.atyrJeton); });
+  $('#land').classList.add('hide'); $('#hub').classList.remove('hide'); $('#tab').classList.remove('hide');
   var hr = new Date().getHours(); $('#hello').textContent = hr >= 18 || hr < 5 ? 'Bonsoir' : 'Bonjour';
   document.addEventListener('click', function (e) {
+    if (e.target.closest('.sheet a')) document.querySelectorAll('.sheet').forEach(function (s) { s.classList.remove('on'); });
     var t = e.target.closest('[data-open],[data-role],.sheet');
     if (!t) return;
     if (t.dataset.open) { $('#' + t.dataset.open).classList.add('on'); return; }
-    if (t.hasAttribute('data-role')) { document.querySelectorAll('.sheet').forEach(function (s) { s.classList.remove('on'); }); go(t.dataset.role); return; }
+    if (t.hasAttribute('data-role')) { document.querySelectorAll('.sheet').forEach(function (s) { s.classList.remove('on'); }); if (t.dataset.role === 'out') { store.set('atyrJeton', ''); cur = ''; location.hash = ''; } return; }
     if (t.classList.contains('sheet') && e.target === t) t.classList.remove('on');
   });
-  go(role);
+  show();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
 </script>
 </body>
