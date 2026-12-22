@@ -5,71 +5,134 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ATYR</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#453272">
+<meta name="theme-color" content="#f6f1ea">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ATYR">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/atyr-180.png">
 <link rel="icon" href="/icons/atyr-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--p:#453272;--y:#E4A65F;--n:#0B0910;--b:#f6f1ea}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--b);color:var(--n);font-family:Urbanist,-apple-system,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-header{background:var(--p);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 22px 26px;border-radius:0 0 28px 28px}
-header img{width:54px;height:54px;border-radius:14px;display:block;margin-bottom:14px}
-header h1{font-size:28px;margin:0;font-weight:800;letter-spacing:-.01em}
-header p{margin:4px 0 0;opacity:.8;font-weight:500}
-main{padding:18px 16px calc(28px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#6b6475;margin:22px 6px 10px}
-a.r{display:flex;align-items:center;gap:14px;padding:16px 16px;background:#fff;border-radius:18px;margin-bottom:10px;text-decoration:none;color:inherit;border:1px solid #ebe3d8}
-a.r:active{transform:scale(.98)}
-a.r i{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:20px;background:#efe8f7}
-a.r.k i{background:var(--p);color:#fff}
-a.r b{display:block;font-size:17px;font-weight:700}
-a.r span{display:block;font-size:14px;color:#6b6475;margin-top:2px}
-a.r:after{content:"›";margin-left:auto;font-size:26px;color:#b8afc4}
-.inst{margin:18px 6px 0;font-size:14px;color:#6b6475;line-height:1.5}
+:root{--p:#453272;--y:#E4A65F;--n:#0B0910;--b:#f6f1ea;--l:#e7e0d6;--m:#8a8292}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--b);color:var(--n);font-family:Urbanist,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hide{display:none!important}
+
+/* accueil public */
+#land{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:space-between;padding:calc(48px + env(safe-area-inset-top)) 28px calc(34px + env(safe-area-inset-bottom))}
+#land .logo{width:76px}
+#land h1{font-size:34px;line-height:1.1;font-weight:600;letter-spacing:-.02em;margin-top:auto}
+#land p{color:var(--m);margin-top:12px;font-size:16px}
+.btn{display:block;width:100%;text-align:center;background:var(--n);color:#fff;font:600 17px Urbanist,system-ui;padding:18px;border-radius:16px;border:0;margin-top:34px}
+.sheet{position:fixed;inset:0;background:rgba(11,9,16,.35);display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .2s}
+.sheet.on{opacity:1;pointer-events:auto}
+.sheet>div{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:10px 22px calc(26px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .25s}
+.sheet.on>div{transform:none}
+.grab{width:38px;height:4px;border-radius:4px;background:var(--l);margin:0 auto 18px}
+.sheet h3{font-size:15px;color:var(--m);font-weight:500;margin-bottom:6px}
+.row{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--l);font-size:17px;font-weight:600;width:100%;background:none;border-left:0;border-right:0;border-top:0;font-family:inherit;color:inherit;text-align:left}
+.row:last-child{border-bottom:0}
+.row small{display:block;font-weight:500;color:var(--m);font-size:14px;margin-top:2px}
+.row .ch{margin-left:auto;color:#c2bac9}
+
+/* espace équipe */
+#hub{padding:calc(18px + env(safe-area-inset-top)) 22px calc(110px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top img{width:52px}
+.ic{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--l);display:grid;place-items:center}
+#hub h1{font-size:30px;font-weight:600;letter-spacing:-.02em;margin:30px 0 4px}
+#hub .sub{color:var(--m)}
+.sec{font-size:13px;color:var(--m);margin:30px 0 4px;font-weight:500}
+.list{background:#fff;border:1px solid var(--l);border-radius:20px;padding:0 18px}
+.list .row{padding:17px 0}
+.list .row span.i{color:var(--p)}
+
+nav.tab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--l);border-radius:26px;display:flex;gap:4px;padding:6px;box-shadow:0 8px 30px rgba(11,9,16,.08)}
+nav.tab a,nav.tab button{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 11px Urbanist,system-ui;color:var(--m);padding:8px 14px;border-radius:20px;border:0;background:none}
+nav.tab .on{background:var(--b);color:var(--n)}
 </style>
 </head>
 <body>
-<header>
-  <img src="/icons/atyr-192.png" alt="ATYR">
-  <h1>Bonjour 👋🏿</h1>
-  <p>Où veux tu aller ?</p>
-</header>
-<main id="m"></main>
+
+<section id="land" class="hide">
+  <img class="logo" src="/icons/atyr-logo.png" alt="ATYR">
+  <div>
+    <h1>L’inspiration est la meilleure des influences.</h1>
+    <p>Campagnes, talents et clients, au même endroit.</p>
+    <button class="btn" data-open="choix">Accéder à ton espace</button>
+  </div>
+</section>
+
+<section id="hub" class="hide">
+  <div class="top"><img src="/icons/atyr-logo.png" alt="ATYR"><button class="ic" data-open="plus" aria-label="Plus"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5 7-5s5.8 1.4 7 5"/></svg></button></div>
+  <h1 id="hello">Bonjour</h1>
+  <p class="sub">Espace équipe ATYR</p>
+
+  <p class="sec">Au quotidien</p>
+  <div class="list" id="l1"></div>
+  <p class="sec">Pilotage</p>
+  <div class="list" id="l2"></div>
+</section>
+
+<nav class="tab hide" id="tab">
+  <a class="on" href="/"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+  <a data-go=""><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Campagnes</a>
+  <a data-go="talents"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c.8-3 3-4.5 6-4.5s5.2 1.5 6 4.5M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.6.6 2.6 2 3 4.5"/></svg>Talents</a>
+  <button data-open="plus"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>Plus</button>
+</nav>
+
+<div class="sheet" id="choix"><div><div class="grab"></div><h3>Tu es</h3>
+  <button class="row" data-role="team">Équipe ATYR<small>Connexion avec ton compte atyr.fr</small><span class="ch">›</span></button>
+  <button class="row" data-role="talent">Talent ou créateur<small>Tes campagnes, tes vidéos, tes paiements</small><span class="ch">›</span></button>
+  <button class="row" data-role="client">Client, label ou marque<small>Le suivi de tes campagnes</small><span class="ch">›</span></button>
+</div></div>
+
+<div class="sheet" id="plus"><div><div class="grab"></div><h3>Plus</h3><div id="lp"></div>
+  <button class="row" data-role="">Changer d’espace<span class="ch">›</span></button>
+</div></div>
+
 <script>
   var OUTIL = 'https://script.google.com/a/macros/atyr.fr/s/AKfycbz7-4qIESJF-PS2EMtN-fX4PCbCWLcWdv7jehCXmYyxGOedaXq4yu8jM4CSTkdcbL0/exec';
   var ESPACE = 'https://script.google.com/macros/s/AKfycbw7zELLQZlcbVUc7utmxWwKVnChDFGdYAUkSPl57e6S5bPCDllbrR94UGDf67z4Aw7aJw/exec';
   var PORTAIL = 'https://script.google.com/macros/s/AKfycbyfSGlsf1x85ytpmTNon-Xn-e6XKg_6R7r9avePP2YMXJd6WBI8x3DyIGpl-KV2gjTEsQ/exec';
   var o = function (go) { return OUTIL + '?app=1' + (go ? '&go=' + go : ''); };
-  var G = [
-    ['Au quotidien', [
-      ['📊', 'Campagnes', 'Suivi, vidéos à valider, stats', o(''), 1],
-      ['⭐', 'Talents', 'Roster, cachets et espaces dédiés', o('talents'), 1],
-      ['🔎', 'Recherche de profil', 'Trouver un créateur', o('profil')],
-      ['🎵', 'Briefs musique', 'Briefs ouverts aux créateurs', ESPACE + '?p=briefs']
-    ]],
-    ['Pilotage', [
-      ['💼', 'Clients', 'Business par client', o('clients')],
-      ['✂️', 'Clipping Club', 'Campagnes clipping et vues', o('clipping')],
-      ['✅', 'Deals marques à vérifier', 'Posts repérés chez nos talents', o('deals')],
-      ['🎁', 'Gifting et events', 'Envois et invitations', o('gifting')],
-      ['🌐', 'Portail clients', 'Ce que voient labels et marques', PORTAIL]
-    ]]
-  ];
-  var h = '';
-  G.forEach(function (g) {
-    h += '<h2>' + g[0] + '</h2>';
-    g[1].forEach(function (x) { h += '<a class="r' + (x[4] ? ' k' : '') + '" href="' + x[3] + '"><i>' + x[0] + '</i><div><b>' + x[1] + '</b><span>' + x[2] + '</span></div></a>'; });
+  var $ = function (s) { return document.querySelector(s); };
+  var store = { get: function (k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: function (k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
+  var I = {
+    camp: '<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>', tal: '<circle cx="9" cy="8" r="3"/><path d="M3 19c.8-3 3-4.5 6-4.5s5.2 1.5 6 4.5"/>',
+    srch: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>', note: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+    cli: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>', clip: '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5L20 18M8 16.5L20 6"/>',
+    ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', gift: '<rect x="3" y="9" width="18" height="11" rx="1.5"/><path d="M12 9v11M3 13h18M12 9c-2-4-6-4-6-1.5S9 9 12 9c3 0 6 0 6-1.5S14 5 12 9z"/>',
+    web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'
+  };
+  var row = function (x) { return '<a class="row" href="' + x[3] + '"><span class="i"><svg viewBox="0 0 24 24">' + I[x[0]] + '</svg></span><span>' + x[1] + '<small>' + x[2] + '</small></span><span class="ch">›</span></a>'; };
+  var L1 = [['camp', 'Campagnes', 'Suivi, vidéos à valider, stats', o('')], ['tal', 'Talents', 'Roster, cachets, espaces dédiés', o('talents')], ['srch', 'Recherche de profil', 'Trouver un créateur', o('profil')]];
+  var L2 = [['cli', 'Clients', 'Business par client', o('clients')], ['clip', 'Clipping Club', 'Campagnes et vues', o('clipping')], ['ok', 'Deals marques', 'Posts à vérifier', o('deals')], ['gift', 'Gifting et events', 'Envois et invitations', o('gifting')]];
+  var LP = [['note', 'Briefs musique', 'Briefs ouverts aux créateurs', ESPACE + '?p=briefs'], ['web', 'Portail clients', 'Ce que voient labels et marques', '/c/']];
+  $('#l1').innerHTML = L1.map(row).join(''); $('#l2').innerHTML = L2.map(row).join(''); $('#lp').innerHTML = LP.map(row).join('');
+  document.querySelectorAll('[data-go]').forEach(function (a) { a.href = o(a.dataset.go); });
+
+  var role = store.get('atyrRole');
+  var go = function (r) {
+    store.set('atyrRole', r);
+    if (r === 'talent') return location.replace('/t/');
+    if (r === 'client') return location.replace('/c/');
+    if (r === 'team') { $('#land').classList.add('hide'); $('#hub').classList.remove('hide'); $('#tab').classList.remove('hide'); return; }
+    $('#hub').classList.add('hide'); $('#tab').classList.add('hide'); $('#land').classList.remove('hide');
+  };
+  var hr = new Date().getHours(); $('#hello').textContent = hr >= 18 || hr < 5 ? 'Bonsoir' : 'Bonjour';
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-open],[data-role],.sheet');
+    if (!t) return;
+    if (t.dataset.open) { $('#' + t.dataset.open).classList.add('on'); return; }
+    if (t.hasAttribute('data-role')) { document.querySelectorAll('.sheet').forEach(function (s) { s.classList.remove('on'); }); go(t.dataset.role); return; }
+    if (t.classList.contains('sheet') && e.target === t) t.classList.remove('on');
   });
-  var appli = window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
-  if (!appli) h += '<p class="inst">' + (/iphone|ipad|ipod/i.test(navigator.userAgent) ? 'Astuce : bouton Partager, puis « Sur l’écran d’accueil » pour l’avoir en appli.' : 'Astuce : menu du navigateur, puis « Installer l’application » pour l’avoir en appli.') + '</p>';
-  document.getElementById('m').innerHTML = h;
-  var hr = new Date().getHours(); document.querySelector('header h1').textContent = (hr >= 18 || hr < 5 ? 'Bonsoir ' : 'Bonjour ') + '👋🏿';
+  go(role);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
 </script>
 </body>
