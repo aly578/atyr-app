@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ATYR · Suivi de campagnes</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#453272">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ATYR">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/atyr-180.png">
+<link rel="icon" href="/icons/atyr-192.png">
+<link rel="stylesheet" href="/shell.css">
+</head>
+<body>
+<div id="sp"><img src="/icons/atyr-512.png" alt="ATYR"></div>
+<p id="fb"><a id="fbl" target="_top">Ouvrir l’outil ATYR</a></p>
+<script>
+  // Outil interne ATYR (comptes atyr.fr) : même page que outil.atyr.fr
+  var OUTIL = 'https://script.google.com/a/macros/atyr.fr/s/AKfycbz7-4qIESJF-PS2EMtN-fX4PCbCWLcWdv7jehCXmYyxGOedaXq4yu8jM4CSTkdcbL0/exec';
+  var q = location.search.replace(/^\?/, ''), url = OUTIL + (q ? '?' + q : '');
+  var f = document.createElement('iframe');
+  f.src = url; f.title = 'ATYR · Suivi de campagnes'; f.setAttribute('allow', 'clipboard-write; fullscreen');
+  f.onload = function () { document.getElementById('sp').className = 'off'; };
+  document.body.appendChild(f);
+  document.getElementById('fbl').href = url;
+  setTimeout(function () { if (document.getElementById('sp').className !== 'off') document.getElementById('fb').style.display = 'block'; }, 8000);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+</script>
+</body>
+</html>
