@@ -137,6 +137,7 @@ nav.tab .on{background:rgba(255,255,255,.7);color:var(--n);box-shadow:inset 0 1p
   };
   window.addEventListener('hashchange', show);
   window.addEventListener('message', function (e) {
+    if (e.data && typeof e.data.ouvrirTalent === 'string') { var jt = store.get('atyrJeton'); if (jt && jt !== 'google') { cur = 'espace'; $('#sp2').classList.remove('off'); $('#fr iframe').src = ESPACE + '?p=equipeouvrir&t=' + encodeURIComponent(e.data.ouvrirTalent.replace(/[^A-Za-z0-9-]/g, '')) + '&jeton=' + encodeURIComponent(jt); } return; }
     if (!e.data || !(e.data.atyrJeton || e.data.atyrOk)) return;
     store.set('atyrJeton', e.data.atyrJeton || store.get('atyrJeton') || 'google');
     if (gate) { gate = false; $('#tab').classList.remove('hide'); location.hash = ''; show(); }
