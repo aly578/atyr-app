@@ -22,7 +22,8 @@
   var ESPACE = 'https://script.google.com/macros/s/AKfycbw7zELLQZlcbVUc7utmxWwKVnChDFGdYAUkSPl57e6S5bPCDllbrR94UGDf67z4Aw7aJw/exec';
   var p = new URLSearchParams(location.search), c = (p.get('c') || p.get('t') || '').replace(/[^A-Za-z0-9]/g, '');
   try { if (c) localStorage.setItem('atyrCode', c); else c = localStorage.getItem('atyrCode') || ''; } catch (e) {}
-  var url = ESPACE + (c ? '?c=' + c : '');
+  try { localStorage.setItem('atyrRole', 'talent'); } catch (e) {}
+  var url = ESPACE + (c ? '?c=' + c : '?p=connexion');
   // manifeste propre au talent, pour que l'appli installée rouvre directement son espace
   var m = { name: 'ATYR · Mon espace', short_name: 'ATYR', start_url: location.origin + '/t/' + (c ? '?c=' + c : ''), scope: location.origin + '/t/',
     display: 'standalone', background_color: '#453272', theme_color: '#453272', lang: 'fr',
