@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ATYR · Mon espace</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#453272">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ATYR">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="/icons/atyr-180.png">
+<link rel="icon" href="/icons/atyr-192.png">
+<link rel="stylesheet" href="/shell.css">
+</head>
+<body>
+<div id="sp"><img src="/icons/atyr-512.png" alt="ATYR"></div>
+<p id="fb"><a id="fbl" target="_top">Ouvrir mon espace ATYR</a></p>
+<script>
+  // Espace talent : app.atyr.fr/t/?c=CODE (le code reste mémorisé une fois l'appli installée)
+  var ESPACE = 'https://script.google.com/macros/s/AKfycbw7zELLQZlcbVUc7utmxWwKVnChDFGdYAUkSPl57e6S5bPCDllbrR94UGDf67z4Aw7aJw/exec';
+  var p = new URLSearchParams(location.search), c = (p.get('c') || p.get('t') || '').replace(/[^A-Za-z0-9]/g, '');
+  try { if (c) localStorage.setItem('atyrCode', c); else c = localStorage.getItem('atyrCode') || ''; } catch (e) {}
+  var url = ESPACE + (c ? '?c=' + c : '');
+  // manifeste propre au talent, pour que l'appli installée rouvre directement son espace
+  var m = { name: 'ATYR · Mon espace', short_name: 'ATYR', start_url: location.origin + '/t/' + (c ? '?c=' + c : ''), scope: location.origin + '/t/',
+    display: 'standalone', background_color: '#453272', theme_color: '#453272', lang: 'fr',
+    icons: [192, 512].map(function (s) { return { src: location.origin + '/icons/atyr-' + s + '.png', sizes: s + 'x' + s, type: 'image/png' }; }) };
+  var l = document.createElement('link'); l.rel = 'manifest';
+  l.href = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: 'application/manifest+json' }));
+  document.head.appendChild(l);
+  var f = document.createElement('iframe');
+  f.src = url; f.title = 'ATYR · Mon espace'; f.setAttribute('allow', 'clipboard-write; fullscreen');
+  f.onload = function () { document.getElementById('sp').className = 'off'; };
+  document.body.appendChild(f);
+  document.getElementById('fbl').href = url;
+  setTimeout(function () { if (document.getElementById('sp').className !== 'off') document.getElementById('fb').style.display = 'block'; }, 8000);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+</script>
+</body>
+</html>
