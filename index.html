@@ -22,13 +22,19 @@
   // Outil interne ATYR (comptes atyr.fr) : même page que outil.atyr.fr
   var OUTIL = 'https://script.google.com/a/macros/atyr.fr/s/AKfycbz7-4qIESJF-PS2EMtN-fX4PCbCWLcWdv7jehCXmYyxGOedaXq4yu8jM4CSTkdcbL0/exec';
   var q = location.search.replace(/^\?/, ''), url = OUTIL + (q ? '?' + q : '');
-  var f = document.createElement('iframe');
-  f.src = url; f.title = 'ATYR · Suivi de campagnes'; f.setAttribute('allow', 'clipboard-write; fullscreen');
-  f.onload = function () { document.getElementById('sp').className = 'off'; };
-  document.body.appendChild(f);
+  // l'outil demande la connexion Google atyr.fr : on l'ouvre en pleine page (dans un cadre, Safari et Chrome bloquent la connexion)
   document.getElementById('fbl').href = url;
-  setTimeout(function () { if (document.getElementById('sp').className !== 'off') document.getElementById('fb').style.display = 'block'; }, 8000);
+  var go = function () { location.replace(url); };
+  var appli = window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+  if (appli) setTimeout(go, 400);
+  else {   // ouvert dans le navigateur : page d'accueil avec le bouton et comment installer l'appli
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    document.getElementById('sp').innerHTML = '<div style="text-align:center;color:#fff;font:500 16px/1.5 -apple-system,system-ui,sans-serif;padding:24px;max-width:360px">'
+      + '<img src="/icons/atyr-512.png" alt="ATYR" style="width:110px;height:110px;border-radius:26px"><h1 style="font-size:24px;margin:18px 0 6px">ATYR · Suivi de campagnes</h1>'
+      + '<p style="opacity:.85;margin:0 0 22px">' + (ios ? 'Pour l’installer : bouton Partager, puis « Sur l’écran d’accueil ».' : 'Pour l’installer : menu du navigateur, puis « Installer l’application ».') + '</p>'
+      + '<a href="' + url + '" style="display:inline-block;background:#E4A65F;color:#0B0910;font-weight:700;padding:14px 22px;border-radius:14px;text-decoration:none">Ouvrir l’outil</a></div>';
+  }
 </script>
 </body>
 </html>
